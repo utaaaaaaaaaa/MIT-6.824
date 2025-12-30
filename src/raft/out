@@ -1,0 +1,295 @@
+Test (2A): initial election ...
+---start election, raftId: 1---
+---start election, raftId: 2---
+---【Voting term: 1】, current rf: 0, voteFor: 0
+---【Voting term: 1】, current rf: 2, voteFor: 2
+---【Voting term: 1】, current rf: 0, voteFor: 0
+---start election, raftId: 0---
+---【Voting term: 1】, current rf: 1, voteFor: 1
+---【Voting term: 1】, current rf: 2, voteFor: 2
+---【Voting term: 1】, current rf: 1, voteFor: 1
+---start election, raftId: 1---
+---【Voting term: 2】, current rf: 2, voteFor: 1
+---【Voting term: 2】, current rf: 0, voteFor: 1
+====raftId: 1 become new Leader!!!====
+[AppendEntries()] rfId : 2 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 2 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[GetState()] raftId: 0, term: 2, rf.State = 2
+[GetState()] raftId: 1, term: 2, rf.State = 0
+[GetState()] raftId: 2, term: 2, rf.State = 2
+[AppendEntries()] rfId : 2 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[GetState()] raftId: 0, term: 2, rf.State = 2
+[GetState()] raftId: 1, term: 2, rf.State = 0
+[GetState()] raftId: 2, term: 2, rf.State = 2
+[AppendEntries()] rfId : 2 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 2 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 2 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 2 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 2 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 2 append entry, []
+[AppendEntries()] rfId : 2 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 2 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 2 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 2 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 2 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 2 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 2 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 2 append entry, []
+[AppendEntries()] rfId : 2 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 2 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 2 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 2 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 2 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 2 append entry, []
+[AppendEntries()] rfId : 2 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 2 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 2 append entry, []
+[AppendEntries()] rfId : 2 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 2 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 2 append entry, []
+[AppendEntries()] rfId : 2 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 2 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 2 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 2 append entry, []
+[AppendEntries()] rfId : 2 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 2 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 2 append entry, []
+[AppendEntries()] rfId : 2 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 2 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 2 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 2 append entry, []
+[AppendEntries()] rfId : 2 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 2 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 2 append entry, []
+[AppendEntries()] rfId : 2 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 2 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 2 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 2 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 2 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 2 append entry, []
+[AppendEntries()] rfId : 2 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 2 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 2 append entry, []
+[GetState()] raftId: 0, term: 2, rf.State = 2
+[GetState()] raftId: 1, term: 2, rf.State = 0
+[GetState()] raftId: 2, term: 2, rf.State = 2
+[AppendEntries()] rfId : 2 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 2 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 2 append entry, []
+[AppendEntries()] rfId : 2 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 2 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 2 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 2 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 2 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 2 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 2 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 2 append entry, []
+[AppendEntries()] rfId : 2 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 2 append entry, []
+[AppendEntries()] rfId : 2 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[GetState()] raftId: 0, term: 2, rf.State = 2
+[GetState()] raftId: 1, term: 2, rf.State = 0
+[GetState()] raftId: 2, term: 2, rf.State = 2
+  ... Passed --   3.1  3  140   35032    0
+Test (2A): election after network failure ...
+---start election, raftId: 2---
+---【Voting term: 1】, current rf: 1, voteFor: 2
+---【Voting term: 1】, current rf: 0, voteFor: 2
+====raftId: 2 become new Leader!!!====
+[AppendEntries()] rfId : 1 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 1 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 1 append entry, []
+[AppendEntries()] rfId : 1 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 1 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 1 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 1 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 1 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 1 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[GetState()] raftId: 0, term: 1, rf.State = 2
+[GetState()] raftId: 1, term: 1, rf.State = 2
+[GetState()] raftId: 2, term: 1, rf.State = 0
+---start election, raftId: 1---
+---【Voting term: 2】, current rf: 0, voteFor: 1
+====raftId: 1 become new Leader!!!====
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[GetState()] raftId: 0, term: 2, rf.State = 2
+[GetState()] raftId: 1, term: 2, rf.State = 0
+[AppendEntries()] rfId : 2 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 2 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 2 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 2 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 2 append entry, []
+[AppendEntries()] rfId : 2 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 2 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 2 append entry, []
+[AppendEntries()] rfId : 2 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 2 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 2 append entry, []
+[AppendEntries()] rfId : 2 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 2 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[GetState()] raftId: 0, term: 2, rf.State = 2
+[GetState()] raftId: 1, term: 2, rf.State = 0
+[GetState()] raftId: 2, term: 2, rf.State = 2
+---start election, raftId: 0---
+---start election, raftId: 2---
+---start election, raftId: 2---
+---start election, raftId: 0---
+---start election, raftId: 2---
+---start election, raftId: 0---
+---start election, raftId: 2---
+RPC RequestVote Failed!!!
+RPC RequestVote Failed!!!
+---start election, raftId: 0---
+RPC RequestVote Failed!!!
+---start election, raftId: 2---
+---start election, raftId: 0---
+---start election, raftId: 2---
+---start election, raftId: 0---
+---start election, raftId: 2---
+---start election, raftId: 0---
+[GetState()] raftId: 0, term: 9, rf.State = 1
+---start election, raftId: 2---
+---【Voting term: 10】, current rf: 0, voteFor: 2
+====raftId: 2 become new Leader!!!====
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+RPC RequestVote Failed!!!
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+RPC RequestVote Failed!!!
+RPC RequestVote Failed!!!
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+RPC RequestVote Failed!!!
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+RPC RequestVote Failed!!!
+[GetState()] raftId: 0, term: 10, rf.State = 2
+[GetState()] raftId: 2, term: 10, rf.State = 0
+[AppendEntries()] rfId : 1 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 1 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 1 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 1 append entry, []
+[AppendEntries()] rfId : 1 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 1 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+RPC RequestVote Failed!!!
+RPC RequestVote Failed!!!
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 1 append entry, []
+[AppendEntries()] rfId : 1 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+RPC RequestVote Failed!!!
+[AppendEntries()] rfId : 1 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 1 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[AppendEntries()] rfId : 1 append entry, []
+[AppendEntries()] rfId : 0 append entry, []
+[GetState()] raftId: 0, term: 10, rf.State = 2
+[GetState()] raftId: 1, term: 10, rf.State = 2
+[GetState()] raftId: 2, term: 10, rf.State = 0
+  ... Passed --   4.5  3  282   56708    0
+PASS
+ok  	_/home/utaaa/go/6.824/src/raft	7.590s

@@ -22,8 +22,30 @@ type ExampleReply struct {
 	Y int
 }
 
-// Add your RPC definitions here.
+type AssignWorksArgs struct {
+}
 
+type AssignWorksReply struct {
+	Job Job
+}
+
+type ReceiveMapJobsDoneArgs struct {
+	JobId int
+}
+
+type ReceiveMapJobsDoneReply struct {
+	Job Job
+}
+
+type ReceiveReduceJobsDoneArgs struct {
+	JobId int
+}
+
+type ReceiveReduceJobsDoneReply struct {
+	Job Job
+}
+
+// Add your RPC definitions here.
 
 // Cook up a unique-ish UNIX-domain socket name
 // in /var/tmp, for the master.
