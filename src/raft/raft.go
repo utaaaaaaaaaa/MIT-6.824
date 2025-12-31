@@ -24,7 +24,9 @@ import (
 	"sync/atomic"
 	"time"
 
+	"../labgob"
 	"../labrpc"
+	"bytes"
 )
 
 // import "bytes"
@@ -108,32 +110,29 @@ func (rf *Raft) GetState() (int, bool) {
 func (rf *Raft) persist() {
 	// Your code here (2C).
 	// Example:
-	// w := new(bytes.Buffer)
-	// e := labgob.NewEncoder(w)
-	// e.Encode(rf.xxx)
-	// e.Encode(rf.yyy)
-	// data := w.Bytes()
-	// rf.persister.SaveRaftState(data)
+	w := new(bytes.Buffer)
+	e := labgob.NewEncoder(w)
+	e.Encode(rf.currentTerm)
+	e.Encode(rf.votedFor)
+	e.Encode(rf.log)
+	data := w.Bytes()
+	rf.persister.SaveRaftState(data)
 }
 
 // restore previously persisted state.
 func (rf *Raft) readPersist(data []byte) {
-	if data == nil || len(data) < 1 { // bootstrap without any state?
+	if len(data) < 1 { // bootstrap without any state?
 		return
 	}
 	// Your code here (2C).
 	// Example:
-	// r := bytes.NewBuffer(data)
-	// d := labgob.NewDecoder(r)
-	// var xxx
-	// var yyy
-	// if d.Decode(&xxx) != nil ||
-	//    d.Decode(&yyy) != nil {
-	//   error...
-	// } else {
-	//   rf.xxx = xxx
-	//   rf.yyy = yyy
-	// }
+	rf.mu.Lock()
+	r := bytes.NewBuffer(data)
+	d := labgob.NewDecoder(r)
+	d.Decode(&rf.currentTerm)
+	d.Decode(&rf.votedFor)
+	d.Decode(&rf.log)
+	rf.mu.Unlock()
 }
 
 func (rf *Raft) ticker() {
@@ -160,6 +159,7 @@ func (rf *Raft) startElection() {
 	rf.mu.Lock()
 	rf.currentTerm += 1
 	rf.votedFor = rf.me
+	rf.persist()
 	currentTerm := rf.currentTerm
 	rf.state = Candidate
 	rf.electionTimeout = time.Duration(rand.Intn(150)+150) * time.Millisecond
@@ -228,6 +228,7 @@ func (rf *Raft) startElection() {
 					rf.currentTerm = result.Term
 					rf.state = Follower
 					rf.votedFor = -1
+					rf.persist()
 				}
 				rf.mu.Unlock()
 				break
@@ -282,6 +283,8 @@ func (rf *Raft) broadcastHeartbeat() {
 
 			success := reply.Success
 			term := reply.Term
+			conflictIndex := reply.ConflictIndex
+			conflictTerm := reply.ConflictTerm
 
 			rf.mu.Lock()
 			if !success {
@@ -289,10 +292,19 @@ func (rf *Raft) broadcastHeartbeat() {
 					rf.currentTerm = term
 					rf.state = Follower
 					rf.votedFor = -1
+					rf.persist()
 				} else {
 					// decrease and retry
 					if rf.nextIndex[server] > 1 {
-						rf.nextIndex[server]--
+						i := len(rf.log) - 1
+						for i >= 0 && conflictTerm != -1 && rf.log[i].Term != conflictTerm {
+							i--
+						}
+						if i > 0 && conflictTerm != -1 && rf.log[i].Term == conflictTerm {
+							rf.nextIndex[server] = i + 1
+						} else {
+							rf.nextIndex[server] = conflictIndex
+						}
 					}
 				}
 				rf.mu.Unlock()
@@ -340,49 +352,15 @@ type AppendEntriesArgs struct {
 
 type AppendEntriesReply struct {
 	// Your data here (2A).
-	Term    int
-	Success bool
+	Term          int
+	Success       bool
+	ConflictIndex int
+	ConflictTerm  int
 }
 
 // recieve appendEntries or heartbeat
 func (rf *Raft) AppendEntries(args *AppendEntriesArgs, reply *AppendEntriesReply) {
 	// Your code here (2A, 2B).
-	// rf.mu.Lock()
-	// if args.Term < rf.currentTerm {
-	// 	reply.Success = false
-	// 	reply.Term = rf.currentTerm
-	// 	rf.mu.Unlock()
-	// 	return
-	// } else if rf.state == Candidate && args.Term >= rf.currentTerm {
-	// 	reply.Success = true
-	// 	rf.currentTerm = args.Term
-	// 	rf.votedFor = -1
-	// 	rf.state = Follower
-	// } else {
-	// 	if len(args.Entries) == 0 {
-	// 		reply.Success = true
-	// 	} else {
-	// 		if args.PrevLogIndex >= len(rf.log) || rf.log[args.PrevLogIndex].Term != args.PrevLogTerm {
-	// 			reply.Success = false
-	// 		} else {
-	// 			rf.log = rf.log[:args.PrevLogIndex+1]
-	// 			rf.log = append(rf.log, args.Entries...)
-	// 			reply.Success = true
-	// 			fmt.Printf("[AppendEntries()] rfId : %d append entry, %v\n", rf.me, args.Entries)
-	// 		}
-	// 	}
-	// 	if args.Term > rf.currentTerm {
-	// 		rf.currentTerm = args.Term
-	// 		rf.state = Follower
-	// 		rf.votedFor = -1
-	// 	}
-	// }
-	// rf.lastReset = time.Now()
-	// if args.LeaderCommit > rf.commitIndex {
-	// 	rf.commitIndex = min(args.LeaderCommit, len(rf.log)-1)
-	// }
-
-	// rf.mu.Unlock()
 	rf.mu.Lock()
 	defer rf.mu.Unlock()
 
@@ -398,19 +376,33 @@ func (rf *Raft) AppendEntries(args *AppendEntriesArgs, reply *AppendEntriesReply
 		rf.currentTerm = args.Term
 		rf.votedFor = -1
 		rf.state = Follower
+		rf.persist()
 	}
 
 	rf.lastReset = time.Now()
 
 	// 3.日志一致性检查
-	if args.PrevLogIndex >= len(rf.log) ||
-		rf.log[args.PrevLogIndex].Term != args.PrevLogTerm {
+	if args.PrevLogIndex >= len(rf.log) {
 		reply.Success = false
+		reply.ConflictIndex = len(rf.log)
+		reply.ConflictTerm = -1
 		return
 	}
+	if rf.log[args.PrevLogIndex].Term != args.PrevLogTerm {
+		reply.Success = false
+		reply.ConflictTerm = rf.log[args.PrevLogIndex].Term
+		i := args.PrevLogIndex
+		for i >= 0 && rf.log[i].Term == rf.log[args.PrevLogIndex].Term {
+			i--
+		}
+		reply.ConflictIndex = i + 1
+		return
+	}
+
 	// 4.截断 + append
 	rf.log = rf.log[:args.PrevLogIndex+1]
 	rf.log = append(rf.log, args.Entries...)
+	rf.persist()
 
 	reply.Success = true
 	fmt.Printf("[AppendEntries()] rfId : %d append entry, %v\n", rf.me, args.Entries)
@@ -455,15 +447,20 @@ func (rf *Raft) RequestVote(args *RequestVoteArgs, reply *RequestVoteReply) {
 	} else if !isUpToDate {
 		reply.VoteGranted = false
 	} else if args.Term == rf.currentTerm {
-		if rf.votedFor == -1 {
+		if rf.votedFor == -1 || rf.votedFor == args.CandidateId {
 			reply.VoteGranted = true
 			rf.votedFor = args.CandidateId
+			rf.persist()
 		}
 	} else {
 		reply.VoteGranted = true
 		rf.currentTerm = args.Term
 		rf.votedFor = args.CandidateId
 		rf.state = Follower
+		rf.persist()
+	}
+	if reply.VoteGranted {
+		rf.lastReset = time.Now()
 	}
 	fmt.Printf("---【Voting term: %d】, current rf: %d, voteFor: %d\n", rf.currentTerm, rf.me, rf.votedFor)
 	rf.mu.Unlock()
@@ -540,6 +537,7 @@ func (rf *Raft) Start(command interface{}) (int, int, bool) {
 		Command: command,
 	}
 	rf.log = append(rf.log, entry)
+	rf.persist()
 	rf.mu.Unlock()
 	rf.broadcastHeartbeat()
 	fmt.Printf("[Start()] raftId(Leader): %d append a new log entry...\n", rf.me)
@@ -596,12 +594,16 @@ func Make(peers []*labrpc.ClientEnd, me int,
 	rf.electionTimeout = time.Duration(rand.Intn(150)+150) * time.Millisecond
 
 	// Your initialization code here (2A, 2B, 2C).
+
+	// initialize from state persisted before a crash
+	rf.readPersist(persister.ReadRaftState())
+
 	go rf.ticker()
 
 	go func() {
 		for !rf.killed() {
 			rf.mu.Lock()
-			for rf.lastApplied < rf.commitIndex {
+			for rf.lastApplied < rf.commitIndex && rf.lastApplied < len(rf.log)-1 {
 				rf.lastApplied++
 				msg := ApplyMsg{
 					CommandValid: true,
@@ -617,9 +619,6 @@ func Make(peers []*labrpc.ClientEnd, me int,
 			time.Sleep(10 * time.Millisecond)
 		}
 	}()
-
-	// initialize from state persisted before a crash
-	rf.readPersist(persister.ReadRaftState())
 
 	return rf
 }
